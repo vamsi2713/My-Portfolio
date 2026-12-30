@@ -1,13 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>my-portfolio</title>
+    <!-- portfolio-head-start -->
+    <!-- portfolio-head-end -->
+    <meta name="theme-color" content="#080c14" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      try {
+        if (localStorage.getItem('vamsi-portfolio-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light'
+          document.querySelector('meta[name="theme-color"]').content = '#f3f6fa'
+        }
+      } catch {
+        // Storage can be unavailable in restricted browsing contexts.
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <div id="root"><!-- portfolio-content-start --><!-- portfolio-content-end --></div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
